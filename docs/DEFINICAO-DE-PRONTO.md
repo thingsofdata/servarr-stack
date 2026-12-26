@@ -12,7 +12,7 @@
 - [ ] Stack estável no **Servidor Pessoal**
 - [ ] Configuração de fábrica com biblioteca/fila vazias
 - [ ] Download client (`qbittorrent`) documentado e operacional
-- [ ] README do repo alinhado a estes docs em `__Confg-Projetos`
+- [ ] README do repo alinhado a estes docs
 
 ## DoD `hml` -> `main`
 
