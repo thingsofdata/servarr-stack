@@ -59,7 +59,7 @@ bash scripts/init-dirs.sh
 1. No Portainer: **Stacks** -> **Add stack** -> **Repository**
 2. URL: `https://github.com/tiagoassun/servarr-stack`
 3. Compose path: `docker-compose.yml`
-4. Branch de homologação: `hml`, depois que um humano promover `dev` -> `hml`. A integração dos Agents fica em `dev`. A linha estável é `main`, também só com promoção humana
+4. Branch de homologação: `hml`, que recebe a `dev` por PR, com o ok do Tiago. O trabalho novo entra em `dev`. A linha estável é `main`, só depois do "pronto" do Tiago
 5. Preencha as variáveis da tabela acima
 6. Não marque deploy automático nem webhook GitOps neste ciclo
 
