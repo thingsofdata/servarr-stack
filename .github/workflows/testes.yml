@@ -1,0 +1,34 @@
+name: Testes
+
+# Roda as conferências do contrato e do compose em cada PR. Não faz deploy e não usa segredo.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# Um push novo no mesmo PR cancela a rodada anterior.
+concurrency:
+  group: testes-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+# "bash" escrito assim liga o pipefail; o padrão do GitHub não liga.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  testes:
+    name: testes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # As ações ficam presas ao commit, porque uma tag pode ser trocada por quem as publica.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.16"
+      - name: Conferir o contrato e o compose
+        run: python3 scripts/check-factory.py && docker compose --env-file .env.example config -q
