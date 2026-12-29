@@ -34,7 +34,7 @@ Script, pasta e arquivo temporário vão em `_agents/sandbox/`, que não vai par
 Resumo do que vale para todos os projetos. Quem define e altera é a Infra, no repo `tiagoassun/__Config-BigTech`. Daqui ele é só leitura.
 
 - **Permissão:** trabalhe em branch própria e leve para `dev` por PR, com liberdade. Para `hml` e `main`, peça antes o ok do Tiago, porque são homologação e produção.
-- **Testes:** rode as duas conferências acima a cada mudança. Se algo falhar, diga o que falhou.
+- **Testes:** rode a conferência acima a cada mudança. Se algo falhar, diga o que falhou.
 - **CI e deploy:** todo PR confere o compose e o contrato no GitHub, por `.github/workflows/testes.yml`. Se falhar, corrija antes do merge; PR sem esse resultado conta como não testado. Mudou o comando aqui, mude lá. O deploy automático está desligado: não crie.
 - **Revisão:** todo PR, de código ou de documento, passa antes por um segundo Claude. Abra um subagente que não participou da conversa e diga a ele o repo, a branch, a base e o objetivo, sem a sua conclusão. Ele só lê e procura defeito. Confira cada achado, corrija os defeitos, deixe de fora o que for gosto, rode os testes de novo e devolva ao mesmo revisor, até ele não achar mais defeito. Se na terceira volta ainda sobrar algum, pare e conte ao Tiago. Escreva no PR o que foi achado, o que foi corrigido e o que ficou.
 - **Pronto:** é o código em HML, no ar, testado e aprovado pelo Tiago. Antes disso, diga em que ponto está.
