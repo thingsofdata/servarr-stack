@@ -32,7 +32,7 @@ services:
       - "${PORT_PROWLARR:-9696}:9696"
     networks:
       - servarr
-    x-prova:
+    healthcheck:
       <<: *health
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9696/ping"]
     <<: *restart
