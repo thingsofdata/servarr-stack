@@ -4,8 +4,7 @@ Docker Compose com o ecossistema Servarr (Prowlarr, Sonarr, Radarr e companhia),
 
 ## Comandos
 
-- Conferir o contrato: `python3 scripts/check-factory.py`
-- Conferir o compose: `docker compose --env-file .env.example config -q`
+- Conferir o compose e o contrato: `docker compose --env-file .env.example config --format json > _agents/sandbox/compose.json && python3 scripts/check-factory.py _agents/sandbox/compose.json`. Sem o JSON, o script não confere healthcheck nem rede e diz "ok" mesmo assim.
 - Subir: veja `README.md`, seção "Subir o stack"
 
 ## O que ler, e quando
@@ -36,8 +35,8 @@ Resumo do que vale para todos os projetos. Quem define e altera é a Infra, no r
 
 - **Permissão:** trabalhe em branch própria e leve para `dev` por PR, com liberdade. Para `hml` e `main`, peça antes o ok do Tiago, porque são homologação e produção.
 - **Testes:** rode as duas conferências acima a cada mudança. Se algo falhar, diga o que falhou.
-- **CI e deploy:** todo PR roda as duas conferências no GitHub, por `.github/workflows/testes.yml`. Se falhar, corrija antes do merge; PR sem esse resultado conta como não testado. Mudou o comando aqui, mude lá. O deploy automático está desligado: não crie.
-- **Revisão:** todo PR, de código ou de documento, passa antes por um segundo Claude. Abra um subagente que não participou da conversa e diga a ele o repo, a branch, a base e o objetivo, sem a sua conclusão. Ele só lê e procura defeito. Confira cada achado, corrija, rode os testes de novo e devolva ao mesmo revisor, até ele não achar mais nada. Se na terceira volta ainda sobrar defeito, pare e conte ao Tiago. Escreva no PR o que foi achado, o que foi corrigido e o que ficou.
+- **CI e deploy:** todo PR confere o compose e o contrato no GitHub, por `.github/workflows/testes.yml`. Se falhar, corrija antes do merge; PR sem esse resultado conta como não testado. Mudou o comando aqui, mude lá. O deploy automático está desligado: não crie.
+- **Revisão:** todo PR, de código ou de documento, passa antes por um segundo Claude. Abra um subagente que não participou da conversa e diga a ele o repo, a branch, a base e o objetivo, sem a sua conclusão. Ele só lê e procura defeito. Confira cada achado, corrija os defeitos, deixe de fora o que for gosto, rode os testes de novo e devolva ao mesmo revisor, até ele não achar mais defeito. Se na terceira volta ainda sobrar algum, pare e conte ao Tiago. Escreva no PR o que foi achado, o que foi corrigido e o que ficou.
 - **Pronto:** é o código em HML, no ar, testado e aprovado pelo Tiago. Antes disso, diga em que ponto está.
 - **Escopo:** faça o que foi pedido. Se notar outra coisa que valha a pena, liste no fim e não mexa.
 - **Segredo:** não vai para o git. O valor real fica no servidor.

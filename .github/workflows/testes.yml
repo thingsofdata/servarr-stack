@@ -30,5 +30,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12.16"
+      # Sem o JSON do compose, o check-factory.py pula os healthchecks e as redes e diz "ok".
       - name: Conferir o contrato e o compose
-        run: python3 scripts/check-factory.py && docker compose --env-file .env.example config -q
+        run: |
+          docker compose --env-file .env.example config --format json > "$RUNNER_TEMP/compose.json"
+          python3 scripts/check-factory.py "$RUNNER_TEMP/compose.json"
