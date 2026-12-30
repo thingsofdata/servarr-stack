@@ -33,11 +33,11 @@ Script, pasta e arquivo temporário vão em `_agents/sandbox/`, que não vai par
 
 Resumo do que vale para todos os projetos. Quem define e altera é a Infra, no repo `tiagoassun/__Config-BigTech`. Daqui ele é só leitura.
 
-- **Permissão:** trabalhe em branch própria e leve para `dev` por PR, com liberdade. Para `hml` e `main`, peça antes o ok do Tiago, porque são homologação e produção.
+- **Permissão:** cada implementação nova tem a própria branch e vai para `dev` por PR, com liberdade. O que libera a `hml` é uma bateria completa de testes, e este repo ainda não tem a dele: até ter, peça antes o ok do Tiago. Para `main`, só depois que ele testar em HML e der o aceite: confira se a `hml` ainda está no commit que ele testou, abra e junte o PR de `hml` para `main`. Servidor, URL e dados de HML e de produção pedem o ok dele antes.
 - **Testes:** rode a conferência acima a cada mudança. Se algo falhar, diga o que falhou.
 - **CI e deploy:** todo PR confere o compose e o contrato no GitHub, por `.github/workflows/testes.yml`. Se falhar, corrija antes do merge; PR sem esse resultado conta como não testado. Mudou o comando aqui, mude lá. O deploy automático está desligado: não crie.
-- **Revisão:** todo PR, de código ou de documento, passa antes por um segundo Claude. Abra um subagente que não participou da conversa e diga a ele o repo, a branch, a base e o objetivo, sem a sua conclusão. Ele só lê e procura defeito. Confira cada achado, corrija os defeitos, deixe de fora o que for gosto, rode os testes de novo e devolva ao mesmo revisor, até ele não achar mais defeito. Se na terceira volta ainda sobrar algum, pare e conte ao Tiago. Escreva no PR o que foi achado, o que foi corrigido e o que ficou.
-- **Pronto:** é o código em HML, no ar, testado e aprovado pelo Tiago. Antes disso, diga em que ponto está.
+- **Revisão:** todo PR, de código ou de documento, menos o de `hml` para `main`, passa antes por um segundo Claude. Abra um subagente que não participou da conversa e diga a ele o repo, a branch, a base e o objetivo, sem a sua conclusão. Ele só lê e procura defeito. Confira cada achado, corrija os defeitos, deixe de fora o que for gosto, rode os testes de novo e devolva ao mesmo revisor, até ele não achar mais defeito. Se na terceira volta ainda sobrar algum, pare e conte ao Tiago. Escreva no PR o que foi achado, o que foi corrigido e o que ficou.
+- **Pronto:** é o código em HML, do jeito que vai para produção, no ar, testado e aprovado pelo Tiago. Ao avisar, diga onde abrir, o que testar, a versão, o commit da `hml` e o que os testes não conferiram. Antes disso, diga em que ponto está.
 - **Escopo:** faça o que foi pedido. Se notar outra coisa que valha a pena, liste no fim e não mexa.
 - **Segredo:** não vai para o git. O valor real fica no servidor.
 - **Escrita:** português do Brasil correto, sem emoji, seta Unicode, aspas curvas nem travessão.
